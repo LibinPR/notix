@@ -1,3 +1,4 @@
 application.properties
 *.jar
 /target
+application.yml

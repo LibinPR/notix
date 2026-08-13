@@ -18,7 +18,9 @@ public class NotificationProducer {
 
         rabbitTemplate.convertAndSend(
                 RabbitMQConstants.NOTIFICATION_EXCHANGE,
+                // "notification.invalid.exchange",
                 RabbitMQConstants.NOTIFICATION_CREATED,
+                // "notification.invalid",
                 message
         );
 

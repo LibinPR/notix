@@ -33,4 +33,6 @@ public final class RabbitMQConstants {
 
     public static final String NOTIFICATION_RETRY_ROUTING_KEY = 
                 "notification.retry";
+
+    public static final int MAX_RETRIES = 3;
 }

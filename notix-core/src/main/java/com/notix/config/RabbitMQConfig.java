@@ -82,6 +82,62 @@ public class RabbitMQConfig {
     }
 
     // ============================================================
+    // Retry Exchange
+    // ============================================================
+
+    @Bean
+    public DirectExchange notificationRetryExchange() {
+
+        return new DirectExchange(
+                RabbitMQConstants.NOTIFICATION_RETRY_EXCHANGE
+        );
+    }
+
+    // ============================================================
+    // Retry Queue
+    // ============================================================
+
+    @Bean
+    public Queue notificationRetryQueue() {
+
+        return QueueBuilder
+                .durable(
+                        RabbitMQConstants.NOTIFICATION_RETRY_QUEUE
+                )
+                .withArgument(
+                        "x-message-ttl",
+                        5000
+                )
+                .withArgument(
+                        "x-dead-letter-exchange",
+                        RabbitMQConstants.NOTIFICATION_EXCHANGE
+                )
+                .withArgument(
+                        "x-dead-letter-routing-key",
+                        RabbitMQConstants.NOTIFICATION_CREATED
+                )
+                .build();
+    }
+
+    // ============================================================
+    // Retry Queue Binding
+    // ============================================================
+
+    @Bean
+    public Binding notificationRetryBinding(
+            Queue notificationRetryQueue,
+            DirectExchange notificationRetryExchange
+    ) {
+
+        return BindingBuilder
+                .bind(notificationRetryQueue)
+                .to(notificationRetryExchange)
+                .with(
+                        RabbitMQConstants.NOTIFICATION_RETRY_ROUTING_KEY
+                );
+    }
+
+    // ============================================================
     // Dead Letter Exchange
     // ============================================================
 
@@ -91,26 +147,6 @@ public class RabbitMQConfig {
         return new DirectExchange(
                 RabbitMQConstants.NOTIFICATION_DLX
         );
-    }
-
-    //Notiffication Retry Queue
-    @Bean
-    public DirectExchange notificationRetryExchange() {
-        return new DirectExchange(
-                RabbitMQConstants.NOTIFICATION_RETRY_EXCHANGE
-        );
-    }
-
-    @Bean
-    public Queue notificationRetryQueue() {
-        return QueueBuilder
-                .durable(
-                        RabbitMQConstants.NOTIFICATION_RETRY_QUEUE
-                )
-                .withArgument("x-message-ttl", 5000)
-                .withArgument("x-dead-letter-exchange", RabbitMQConstants.NOTIFICATION_EXCHANGE)
-                .withArgument("x-dead-ltter-routing-key", RabbitMQConstants.NOTIFICATION_CREATED)
-                .build();
     }
 
     // ============================================================
